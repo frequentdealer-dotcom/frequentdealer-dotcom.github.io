@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FD Innovations — We design. We print. We craft.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --gold:#FFD230;
+  --gold-dim:#C9A800;
+  --gold-pale:#fff8d6;
+  --gold-faint:rgba(255,210,48,0.08);
+  --black:#0A0A0A;
+  --black2:#111;
+  --grey:#1A1A1A;
+  --mid:#3a3a3a;
+  --muted:#666;
+  --light:#999;
+  --border:rgba(255,210,48,0.15);
+  --border2:rgba(255,255,255,0.08);
+  --bg:#0A0A0A;
+  --card:#141414;
+  --card2:#1a1a1a;
+  --white:#ffffff;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  font-family:'DM Sans',sans-serif;
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CUSTOM CURSOR ── */
+.cursor{
+  width:8px;height:8px;
+  background:var(--gold);
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  z-index:10000;
+  transform:translate(-50%,-50%);
+  transition:transform 0.1s,width 0.3s,height 0.3s,background 0.3s;
+}
+.cursor-ring{
+  width:32px;height:32px;
+  border:1px solid rgba(255,210,48,0.4);
+  border-radius:50%;
+  position:fixed;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform 0.15s ease,width 0.3s,height 0.3s,border-color 0.3s;
+}
+.cursor.hovering{width:0;height:0;}
+.cursor-ring.hovering{width:48px;height:48px;border-color:var(--gold);}
+
+/* ── PROGRESS BAR ── */
+#progress-bar{
+  position:fixed;top:0;left:0;height:2px;
+  background:var(--gold);width:0%;
+  transition:width 0.1s;z-index:9998;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 5vw;
+  display:flex;align-items:center;justify-content:space-between;
+  height:72px;
+  border-bottom:1px solid transparent;
+  transition:border-color 0.4s,background 0.4s,backdrop-filter 0.4s;
+}
+nav.scrolled{
+  background:rgba(10,10,10,0.92);
+  backdrop-filter:blur(12px);
+  border-color:var(--border);
+}
+.nav-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;
+  color:var(--gold);letter-spacing:-0.5px;
+  text-decoration:none;
+}
+.nav-links{
+  display:flex;gap:36px;
+  list-style:none;
+}
+.nav-links a{
+  font-size:13px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--light);
+  text-decoration:none;
+  transition:color 0.3s;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';position:absolute;
+  bottom:-4px;left:0;right:0;
+  height:1px;background:var(--gold);
+  transform:scaleX(0);
+  transition:transform 0.3s;
+}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after{transform:scaleX(1);}
+.nav-cta{
+  background:var(--gold);color:var(--black);
+  font-size:12px;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;
+  padding:10px 22px;text-decoration:none;
+  transition:background 0.3s,transform 0.2s;
+}
+.nav-cta:hover{background:var(--gold-dim);transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:24px;height:1.5px;background:var(--gold);transition:all 0.3s;}
+.mobile-menu{
+  display:none;position:fixed;inset:0;
+  background:var(--black);z-index:999;
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:40px;
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px;font-weight:600;
+  color:var(--white);text-decoration:none;
+  transition:color 0.3s;
+}
+.mobile-menu a:hover{color:var(--gold);}
+
+/* ── SECTIONS ── */
+section{min-height:100vh;position:relative;}
+.section-inner{max-width:1200px;margin:0 auto;padding:0 5vw;}
+
+/* ── HERO ── */
+#home{
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  background:var(--black);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 60% 40%, rgba(255,210,48,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(255,210,48,0.03) 0%, transparent 60%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,210,48,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,210,48,0.04) 1px, transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+.hero-content{
+  position:relative;z-index:1;
+  text-align:center;
+  padding:120px 5vw 80px;
+  max-width:900px;
+}
+.hero-eyebrow{
+  font-size:11px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:28px;
+  opacity:0;animation:fadeUp 0.8s 0.2s forwards;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,8vw,104px);
+  font-weight:700;line-height:0.95;
+  letter-spacing:-2px;
+  margin-bottom:32px;
+  opacity:0;animation:fadeUp 0.8s 0.4s forwards;
+}
+.hero-title em{color:var(--gold);font-style:italic;}
+.hero-sub{
+  font-size:17px;color:var(--light);
+  line-height:1.8;max-width:520px;
+  margin:0 auto 52px;
+  opacity:0;animation:fadeUp 0.8s 0.6s forwards;
+}
+.hero-actions{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 0.8s 0.8s forwards;
+}
+.btn-primary{
+  background:var(--gold);color:var(--black);
+  font-size:12px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  padding:16px 40px;text-decoration:none;
+  transition:all 0.3s;display:inline-block;
+}
+.btn-primary:hover{background:var(--gold-dim);transform:translateY(-2px);}
+.btn-ghost{
+  border:1px solid rgba(255,255,255,0.2);
+  color:var(--white);
+  font-size:12px;font-weight:500;
+  letter-spacing:2px;text-transform:uppercase;
+  padding:16px 40px;text-decoration:none;
+  transition:all 0.3s;display:inline-block;
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+.hero-scroll{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  opacity:0;animation:fadeIn 1s 1.2s forwards;
+}
+.hero-scroll span{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--gold),transparent);}
+
+/* ── MARQUEE ── */
+.marquee-strip{
+  background:var(--gold);
+  padding:14px 0;
+  overflow:hidden;white-space:nowrap;
+  position:relative;z-index:1;
+}
+.marquee-inner{
+  display:inline-flex;gap:0;
+  animation:marquee 20s linear infinite;
+}
+.marquee-item{
+  font-family:'Cormorant Garamond',serif;
+  font-size:15px;font-weight:600;
+  color:var(--black);letter-spacing:2px;
+  text-transform:uppercase;
+  padding:0 32px;
+}
+.marquee-dot{color:rgba(0,0,0,0.3);}
+@keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ── ABOUT ── */
+#about{
+  background:var(--black2);
+  padding:120px 0;
+  min-height:auto;
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:center;
+}
+.about-label{
+  font-size:11px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:20px;
+}
+.about-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,4vw,56px);
+  font-weight:700;line-height:1.1;
+  letter-spacing:-1px;margin-bottom:28px;
+}
+.about-title em{color:var(--gold);font-style:italic;}
+.about-body{
+  font-size:16px;color:var(--light);
+  line-height:1.9;margin-bottom:20px;
+}
+.about-signature{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-style:italic;
+  color:var(--gold);margin-top:36px;
+}
+.about-sig-role{
+  font-size:12px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);
+  margin-top:6px;
+}
+.about-stats{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:2px;
+}
+.stat-card{
+  background:var(--card);
+  padding:36px 28px;
+}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;font-weight:700;
+  color:var(--gold);line-height:1;
+  margin-bottom:8px;
+}
+.stat-label{
+  font-size:12px;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--muted);
+}
+.differentiator{
+  grid-column:1/-1;
+  background:var(--gold);
+  padding:28px;
+  margin-top:2px;
+}
+.diff-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:700;
+  color:var(--black);margin-bottom:6px;
+}
+.diff-body{font-size:14px;color:rgba(0,0,0,0.65);line-height:1.7;}
+
+/* ── SERVICES ── */
+#services{
+  padding:120px 0;
+  min-height:auto;
+  background:var(--black);
+}
+.section-header-block{
+  margin-bottom:72px;
+}
+.section-label{
+  font-size:11px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:16px;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(36px,4vw,56px);
+  font-weight:700;line-height:1.1;
+  letter-spacing:-1px;
+}
+.section-title em{color:var(--gold);font-style:italic;}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:2px;
+}
+.service-card{
+  background:var(--card);
+  padding:48px 40px;
+  position:relative;overflow:hidden;
+  transition:background 0.4s;
+}
+.service-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:3px;
+  background:var(--gold);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.4s;
+}
+.service-card:hover{background:var(--card2);}
+.service-card:hover::before{transform:scaleX(1);}
+.service-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:72px;font-weight:700;
+  color:rgba(255,210,48,0.08);
+  position:absolute;top:24px;right:28px;
+  line-height:1;letter-spacing:-3px;
+  transition:color 0.4s;
+}
+.service-card:hover .service-num{color:rgba(255,210,48,0.14);}
+.service-icon{
+  width:44px;height:44px;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:24px;
+  font-size:18px;
+}
+.service-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:700;
+  margin-bottom:14px;letter-spacing:-0.5px;
+}
+.service-desc{
+  font-size:14px;color:var(--light);
+  line-height:1.8;margin-bottom:28px;
+}
+.service-list{
+  list-style:none;
+  display:flex;flex-direction:column;gap:8px;
+  margin-bottom:32px;
+}
+.service-list li{
+  font-size:13px;color:var(--muted);
+  padding-left:16px;position:relative;
+}
+.service-list li::before{
+  content:'';position:absolute;left:0;top:8px;
+  width:5px;height:1px;background:var(--gold);
+}
+.service-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:600;color:var(--gold);
+}
+.service-price-label{
+  font-size:11px;color:var(--muted);
+  letter-spacing:1px;text-transform:uppercase;
+  margin-left:6px;
+}
+
+/* ── PRICING ── */
+#pricing{
+  padding:120px 0;
+  min-height:auto;
+  background:var(--black2);
+}
+.pricing-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  margin-top:60px;
+}
+.pricing-card{
+  background:var(--card);
+  padding:48px 32px;
+  position:relative;
+  transition:background 0.3s;
+}
+.pricing-card.featured{
+  background:var(--gold);
+}
+.pricing-tier{
+  font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--muted);margin-bottom:16px;
+}
+.pricing-card.featured .pricing-tier{color:rgba(0,0,0,0.5);}
+.pricing-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;font-weight:700;
+  margin-bottom:8px;
+}
+.pricing-card.featured .pricing-name{color:var(--black);}
+.pricing-amount{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;font-weight:700;
+  color:var(--gold);line-height:1;
+  margin-bottom:6px;
+}
+.pricing-card.featured .pricing-amount{color:var(--black);}
+.pricing-period{
+  font-size:13px;color:var(--muted);
+  margin-bottom:36px;
+}
+.pricing-card.featured .pricing-period{color:rgba(0,0,0,0.5);}
+.pricing-features{
+  list-style:none;
+  display:flex;flex-direction:column;gap:12px;
+  margin-bottom:40px;
+}
+.pricing-features li{
+  font-size:14px;color:var(--light);
+  padding-left:20px;position:relative;
+  line-height:1.6;
+}
+.pricing-card.featured .pricing-features li{color:rgba(0,0,0,0.7);}
+.pricing-features li::before{
+  content:'';position:absolute;
+  left:0;top:9px;
+  width:8px;height:1px;background:var(--gold);
+}
+.pricing-card.featured .pricing-features li::before{background:var(--black);}
+.pricing-features li.na{color:var(--card2);text-decoration:line-through;}
+.pricing-card.featured .pricing-features li.na{color:rgba(0,0,0,0.2);}
+.btn-pricing{
+  display:block;text-align:center;
+  font-size:12px;font-weight:600;
+  letter-spacing:2px;text-transform:uppercase;
+  padding:14px;text-decoration:none;
+  transition:all 0.3s;
+  border:1px solid rgba(255,210,48,0.3);
+  color:var(--gold);
+}
+.btn-pricing:hover{background:var(--gold);color:var(--black);border-color:var(--gold);}
+.pricing-card.featured .btn-pricing{
+  background:var(--black);color:var(--gold);
+  border-color:var(--black);
+}
+.pricing-card.featured .btn-pricing:hover{background:var(--grey);}
+.pricing-note{
+  text-align:center;margin-top:40px;
+  font-size:14px;color:var(--muted);
+  font-style:italic;
+}
+
+/* ── PORTFOLIO ── */
+#portfolio{
+  padding:120px 0;
+  min-height:auto;
+  background:var(--black);
+}
+.portfolio-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  margin-top:60px;
+}
+.portfolio-item{
+  aspect-ratio:4/3;
+  background:var(--card);
+  position:relative;overflow:hidden;
+  cursor:pointer;
+}
+.portfolio-item.large{grid-column:span 2;}
+.portfolio-bg{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform 0.6s;
+}
+.portfolio-item:hover .portfolio-bg{transform:scale(1.05);}
+.portfolio-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+  opacity:0;transition:opacity 0.4s;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:32px;
+}
+.portfolio-item:hover .portfolio-overlay{opacity:1;}
+.portfolio-client{
+  font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:6px;
+}
+.portfolio-project{
+  font-family:'Cormorant Garamond',serif;
+  font-size:24px;font-weight:700;
+}
+.portfolio-tag{
+  display:inline-block;margin-top:8px;
+  font-size:11px;letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,0.5);
+}
+.portfolio-placeholder{
+  width:100%;height:100%;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:12px;
+}
+.portfolio-placeholder-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(24px,4vw,48px);
+  font-weight:700;color:var(--gold);
+  opacity:0.4;letter-spacing:-1px;
+}
+.portfolio-placeholder-label{
+  font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);
+  opacity:0.5;
+}
+
+/* ── CONTACT / FORM ── */
+#contact{
+  padding:120px 0;
+  min-height:auto;
+  background:var(--black2);
+}
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1.6fr;
+  gap:80px;
+  align-items:start;
+}
+.contact-info-block{
+  position:sticky;top:100px;
+}
+.contact-detail{
+  margin-bottom:32px;
+}
+.contact-detail-label{
+  font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:6px;
+}
+.contact-detail-value{
+  font-size:16px;color:var(--light);
+}
+.contact-social{
+  display:flex;gap:14px;margin-top:32px;
+  flex-wrap:wrap;
+}
+.social-link{
+  font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);
+  text-decoration:none;
+  border:1px solid var(--border2);
+  padding:8px 16px;
+  transition:all 0.3s;
+}
+.social-link:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ── FORM STYLES ── */
+.form-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:32px;font-weight:700;
+  margin-bottom:8px;
+}
+.form-subtitle{
+  font-size:14px;color:var(--muted);
+  margin-bottom:36px;line-height:1.7;
+}
+.form-row{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:20px;margin-bottom:20px;
+}
+.form-group{margin-bottom:20px;}
+.form-label{
+  display:block;font-size:10px;
+  letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:10px;
+}
+.form-label .req{color:var(--gold);}
+.form-input,
+.form-select,
+.form-textarea{
+  width:100%;background:var(--card);
+  border:1px solid var(--border2);
+  padding:14px 16px;
+  font-family:'DM Sans',sans-serif;
+  font-size:15px;color:var(--white);
+  outline:none;
+  transition:border-color 0.3s,background 0.3s;
+  appearance:none;
+  border-radius:0;
+}
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus{
+  border-color:var(--gold);
+  background:rgba(255,210,48,0.04);
+}
+.form-input::placeholder,
+.form-textarea::placeholder{
+  color:rgba(255,255,255,0.2);font-size:14px;
+}
+.form-select{
+  cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23FFD230' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  padding-right:40px;
+}
+.form-select option{background:var(--black);}
+.form-textarea{resize:vertical;min-height:120px;line-height:1.6;}
+.form-submit{
+  background:var(--gold);color:var(--black);
+  border:none;
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:600;
+  letter-spacing:2.5px;text-transform:uppercase;
+  padding:18px 48px;
+  cursor:pointer;
+  transition:all 0.3s;
+  width:100%;
+}
+.form-submit:hover{background:var(--gold-dim);transform:translateY(-1px);}
+.form-submit:disabled{opacity:0.6;cursor:not-allowed;transform:none;}
+.form-success{
+  display:none;
+  text-align:center;padding:60px 32px;
+  background:var(--card);
+}
+.form-success-icon{
+  width:60px;height:60px;
+  background:var(--gold);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;font-size:24px;
+}
+.form-success h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;margin-bottom:10px;
+}
+.form-success p{font-size:14px;color:var(--muted);line-height:1.7;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--black);
+  border-top:1px solid var(--border);
+  padding:60px 5vw 40px;
+}
+.footer-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:60px;margin-bottom:48px;
+}
+.footer-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;font-weight:700;color:var(--gold);
+  margin-bottom:12px;
+}
+.footer-tagline{
+  font-size:13px;color:var(--muted);
+  font-style:italic;margin-bottom:20px;
+}
+.footer-promise{
+  font-size:13px;color:var(--light);
+  line-height:1.8;
+  border-left:2px solid var(--gold);
+  padding-left:16px;
+}
+.footer-col-title{
+  font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:20px;
+}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-links a{
+  font-size:13px;color:var(--muted);
+  text-decoration:none;transition:color 0.3s;
+}
+.footer-links a:hover{color:var(--white);}
+.footer-bottom{
+  max-width:1200px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:24px;border-top:1px solid var(--border);
+  font-size:12px;color:var(--muted);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes fadeIn{
+  from{opacity:0;}to{opacity:1;}
+}
+.reveal{
+  opacity:0;transform:translateY(32px);
+  transition:opacity 0.8s,transform 0.8s;
+}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+.reveal-delay-4{transition-delay:0.4s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  .about-grid,.contact-grid,.pricing-grid{grid-template-columns:1fr;}
+  .services-grid{grid-template-columns:1fr;}
+  .portfolio-grid{grid-template-columns:1fr;}
+  .portfolio-item.large{grid-column:span 1;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .form-row{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .about-stats{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center;}
+  .hero-title{letter-spacing:-1px;}
+  .pricing-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-brand">FD Innovations</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Start a Project</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#pricing" onclick="closeMobile()">Pricing</a>
+  <a href="#portfolio" onclick="closeMobile()">Portfolio</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Lusaka &amp; Kitwe, Zambia &nbsp;&mdash;&nbsp; Est. 2022</p>
+    <h1 class="hero-title">
+      We design.<br>We print.<br><em>We craft.</em>
+    </h1>
+    <p class="hero-sub">Bringing your vision to life at prices that work for you. Brand identity, digital presence, and professional compliance — built for Zambian businesses.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start Your Project</a>
+      <a href="#services" class="btn-ghost">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">Logo Design <span class="marquee-dot">&#9679;</span></span>
+    <span class="marquee-item">Brand Identity <span class="marquee-dot">&#9679;</span></span>
+    <span class="marquee-item">Graphic Design <span class="marquee-dot">&#9679;</span></span>
+    <span class="marquee-item">Corporate Merchandise <span class="marquee-dot">&#9679;</span></span>
+    <span class="marquee-item">Packaging Design <span class="marquee-dot">&#9679;</span></span>
+    <span class="marquee-item">Digital Launchpad <span class="marquee-dot">&#9679;</span></span>
+    <span class="marquee-item">Brand &amp; Web Audit <span class="marquee-dot">&#9679;</span></span>
+    <span class="marquee-item">Logo Design <span class="marquee-dot">&#9679;</span></span>
+    <span class="marquee-item">Brand Identity <span class="marquee-dot">&#9679;</span></span>
+    <span class="marquee-item">Graphic Design <span class="marquee-dot">&#9679;</span></span>
+    <span class="marquee-item">Corporate Merchandise <span class="marquee-dot">&#9679;</span></span>
+    <span class="marquee-item">Packaging Design <span class="marquee-dot">&#9679;</span></span>
+    <span class="marquee-item">Digital Launchpad <span class="marquee-dot">&#9679;</span></span>
+    <span class="marquee-item">Brand &amp; Web Audit <span class="marquee-dot">&#9679;</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="about-label">About FD Innovations</p>
+        <h2 class="about-title">A creative studio with a <em>legal edge</em></h2>
+        <p class="about-body">FD Innovations is a branding and creative agency based in Lusaka and Kitwe, Zambia. We design logos, build brand identities, produce corporate merchandise, and help small businesses establish a professional digital presence.</p>
+        <p class="about-body">What sets us apart is simple — our founder is a lawyer. That means every project comes with contractual clarity, professional precision, and the kind of attention to detail that protects both the business and the client.</p>
+        <p class="about-body">Whether you are a sole trader building your first brand or an SME refreshing your identity, we bring your vision to life at prices that work for you.</p>
+        <div class="about-signature">Chomba</div>
+        <div class="about-sig-role">Founder &mdash; FD Innovations</div>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-num">3+</div>
+            <div class="stat-label">Years operating</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">4</div>
+            <div class="stat-label">Core services</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">2</div>
+            <div class="stat-label">Cities covered</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">24h</div>
+            <div class="stat-label">Response time</div>
+          </div>
+          <div class="differentiator">
+            <div class="diff-title">The Lawyer Difference</div>
+            <div class="diff-body">Our founder is a legal professional. Every client relationship is built on clear agreements, professional ethics, and documented deliverables. No other creative agency in Zambia offers this.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-header-block reveal">
+      <p class="section-label">What We Do</p>
+      <h2 class="section-title">Four services.<br><em>One creative partner.</em></h2>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <div class="service-icon">&#9670;</div>
+        <h3 class="service-name">Logo &amp; Brand Identity</h3>
+        <p class="service-desc">Complete brand creation built around your vision — from concept to final files ready for print and digital use.</p>
+        <ul class="service-list">
+          <li>Primary logo — 2 initial concepts</li>
+          <li>Brand colour palette</li>
+          <li>Typography selection</li>
+          <li>PNG, JPG and PDF delivery</li>
+          <li>2 revision rounds included</li>
+        </ul>
+        <span class="service-price">From K800</span>
+        <span class="service-price-label">once-off</span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">02</div>
+        <div class="service-icon">&#9632;</div>
+        <h3 class="service-name">Graphic Design</h3>
+        <p class="service-desc">Marketing materials, social media visuals, flyers, banners — designed to make your business stand out in every format.</p>
+        <ul class="service-list">
+          <li>Social media graphics</li>
+          <li>Flyers and brochures</li>
+          <li>Banners and signage</li>
+          <li>Branded stationery</li>
+          <li>Print-ready file delivery</li>
+        </ul>
+        <span class="service-price">From K400</span>
+        <span class="service-price-label">per project</span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">03</div>
+        <div class="service-icon">&#9651;</div>
+        <h3 class="service-name">Digital Launchpad</h3>
+        <p class="service-desc">Get your business online properly — a branded client form, email notifications, live link in your Instagram and Facebook bio. No website needed.</p>
+        <ul class="service-list">
+          <li>Custom branded enquiry form</li>
+          <li>Email notification setup</li>
+          <li>Free Netlify hosting</li>
+          <li>Bio link on 2 platforms</li>
+          <li>WhatsApp client guide included</li>
+        </ul>
+        <span class="service-price">From K350</span>
+        <span class="service-price-label">once-off</span>
+      </div>
+
+      <div class="service-card reveal reveal-delay-3">
+        <div class="service-num">04</div>
+        <div class="service-icon">&#9675;</div>
+        <h3 class="service-name">Brand &amp; Web Audit</h3>
+        <p class="service-desc">A professional review of your website covering brand consistency, contact accessibility, and legal compliance — then we fix what needs fixing.</p>
+        <ul class="service-list">
+          <li>Brand consistency check</li>
+          <li>Contact accessibility review</li>
+          <li>Legal compliance audit</li>
+          <li>Written report with findings</li>
+          <li>Fixes included (Standard &amp; Premium)</li>
+        </ul>
+        <span class="service-price">From K800</span>
+        <span class="service-price-label">per audit</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-inner">
+    <div class="section-header-block reveal">
+      <p class="section-label">Pricing</p>
+      <h2 class="section-title">Transparent pricing.<br><em>No surprises.</em></h2>
+    </div>
+
+    <!-- Digital Launchpad pricing -->
+    <div class="reveal" style="margin-bottom:16px;">
+      <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Digital Launchpad</p>
+    </div>
+    <div class="pricing-grid reveal">
+      <div class="pricing-card">
+        <div class="pricing-tier">Basic</div>
+        <div class="pricing-name">Starter</div>
+        <div class="pricing-amount">K350</div>
+        <div class="pricing-period">once-off</div>
+        <ul class="pricing-features">
+          <li>Branded enquiry form</li>
+          <li>Web3Forms email connection</li>
+          <li>Free Netlify hosting</li>
+          <li>Bio link — 2 platforms</li>
+          <li class="na">WhatsApp client guide</li>
+          <li class="na">30-day support</li>
+        </ul>
+        <a href="#contact" class="btn-pricing">Get Started</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-tier">Standard</div>
+        <div class="pricing-name">Growth</div>
+        <div class="pricing-amount">K650</div>
+        <div class="pricing-period">once-off</div>
+        <ul class="pricing-features">
+          <li>Fully branded intake form</li>
+          <li>Email notifications</li>
+          <li>Free Netlify hosting</li>
+          <li>Bio link — 2 platforms</li>
+          <li>WhatsApp client guide</li>
+          <li class="na">30-day support</li>
+        </ul>
+        <a href="#contact" class="btn-pricing">Get Started</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tier">Premium</div>
+        <div class="pricing-name">Complete</div>
+        <div class="pricing-amount">K1,200</div>
+        <div class="pricing-period">once-off</div>
+        <ul class="pricing-features">
+          <li>Full custom branded form</li>
+          <li>Email notifications</li>
+          <li>Free Netlify hosting</li>
+          <li>Bio link + bio copywriting</li>
+          <li>WhatsApp client guide</li>
+          <li>30-day WhatsApp support</li>
+        </ul>
+        <a href="#contact" class="btn-pricing">Get Started</a>
+      </div>
+    </div>
+
+    <!-- Brand & Web Audit pricing -->
+    <div class="reveal" style="margin-top:72px;margin-bottom:16px;">
+      <p style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;">Brand &amp; Web Audit</p>
+    </div>
+    <div class="pricing-grid reveal">
+      <div class="pricing-card">
+        <div class="pricing-tier">Basic</div>
+        <div class="pricing-name">Review</div>
+        <div class="pricing-amount">K800</div>
+        <div class="pricing-period">per audit</div>
+        <ul class="pricing-features">
+          <li>Brand consistency check</li>
+          <li>Contact accessibility review</li>
+          <li>Legal compliance check</li>
+          <li>Written PDF report</li>
+          <li class="na">Fixes included</li>
+          <li class="na">30-day support</li>
+        </ul>
+        <a href="#contact" class="btn-pricing">Get Started</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-tier">Standard</div>
+        <div class="pricing-name">Review &amp; Fix</div>
+        <div class="pricing-amount">K1,200</div>
+        <div class="pricing-period">per audit</div>
+        <ul class="pricing-features">
+          <li>Full audit (3 pillars)</li>
+          <li>Written PDF report</li>
+          <li>Up to 3 fixes included</li>
+          <li>Priority recommendations</li>
+          <li>Follow-up check</li>
+          <li class="na">30-day support</li>
+        </ul>
+        <a href="#contact" class="btn-pricing">Get Started</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tier">Premium</div>
+        <div class="pricing-name">Complete</div>
+        <div class="pricing-amount">K1,500</div>
+        <div class="pricing-period">per audit</div>
+        <ul class="pricing-features">
+          <li>Full audit (3 pillars)</li>
+          <li>Written PDF report</li>
+          <li>Unlimited fixes</li>
+          <li>Privacy policy drafted</li>
+          <li>T&amp;Cs drafted</li>
+          <li>30-day support</li>
+        </ul>
+        <a href="#contact" class="btn-pricing">Get Started</a>
+      </div>
+    </div>
+    <p class="pricing-note reveal">Logo &amp; Brand Identity and Graphic Design projects are quoted individually based on scope. <a href="#contact" style="color:var(--gold);text-decoration:none;">Get in touch</a> for a custom quote.</p>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-inner">
+    <div class="section-header-block reveal">
+      <p class="section-label">Our Work</p>
+      <h2 class="section-title">Selected projects &amp;<br><em>brand work.</em></h2>
+    </div>
+    <div class="portfolio-grid">
+
+      <div class="portfolio-item large reveal">
+        <div class="portfolio-bg" style="background:linear-gradient(135deg,#1a1a1a 0%,#0f0f0f 100%);">
+          <div class="portfolio-placeholder">
+            <div class="portfolio-placeholder-logo">FREQDEAL</div>
+            <div class="portfolio-placeholder-label">Car Wash — Lusaka</div>
+          </div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-client">FREQDEAL Car Wash</div>
+          <div class="portfolio-project">Complete Brand Identity</div>
+          <div class="portfolio-tag">Logo &middot; Signage &middot; Merchandise</div>
+        </div>
+      </div>
+
+      <div class="portfolio-item reveal reveal-delay-1">
+        <div class="portfolio-bg" style="background:linear-gradient(135deg,#1c1c0a 0%,#0a0a0a 100%);">
+          <div class="portfolio-placeholder">
+            <div class="portfolio-placeholder-logo">FD</div>
+            <div class="portfolio-placeholder-label">Brand Identity</div>
+          </div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-client">FD Innovations</div>
+          <div class="portfolio-project">Brand Identity &amp; System</div>
+          <div class="portfolio-tag">Logo &middot; Colour &middot; Typography</div>
+        </div>
+      </div>
+
+      <div class="portfolio-item reveal reveal-delay-2">
+        <div class="portfolio-bg" style="background:linear-gradient(135deg,#0a1a1a 0%,#0a0a0a 100%);">
+          <div class="portfolio-placeholder">
+            <div class="portfolio-placeholder-logo">&#9670;</div>
+            <div class="portfolio-placeholder-label">Your project here</div>
+          </div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-client">Your Business</div>
+          <div class="portfolio-project">Next Featured Work</div>
+          <div class="portfolio-tag">Start your project today</div>
+        </div>
+      </div>
+
+      <div class="portfolio-item large reveal reveal-delay-1">
+        <div class="portfolio-bg" style="background:linear-gradient(135deg,#1a0a0a 0%,#0a0a0a 100%);">
+          <div class="portfolio-placeholder">
+            <div class="portfolio-placeholder-logo" style="font-size:clamp(14px,2.5vw,22px);letter-spacing:3px;opacity:0.3;">LITMAG INVESTMENTS</div>
+            <div class="portfolio-placeholder-label">Logo Design — In Progress</div>
+          </div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-client">Litmag Investments</div>
+          <div class="portfolio-project">Logo Design</div>
+          <div class="portfolio-tag">In progress</div>
+        </div>
+      </div>
+
+      <div class="portfolio-item reveal reveal-delay-3">
+        <div class="portfolio-bg" style="background:linear-gradient(135deg,#111 0%,#0a0a0a 100%);display:flex;align-items:center;justify-content:center;">
+          <div style="text-align:center;padding:32px;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,210,48,0.3);margin-bottom:12px;">Your brand</div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:rgba(255,255,255,0.1);">Coming soon</div>
+          </div>
+        </div>
+        <div class="portfolio-overlay">
+          <div class="portfolio-client">FD Innovations</div>
+          <div class="portfolio-project">More work coming</div>
+          <div class="portfolio-tag">Follow @fdinnovations</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info-block reveal">
+        <p class="section-label">Get in Touch</p>
+        <h2 class="section-title" style="margin-bottom:40px;">Let&rsquo;s build<br><em>something great.</em></h2>
+
+        <div class="contact-detail">
+          <div class="contact-detail-label">Email</div>
+          <div class="contact-detail-value">frequentdealer@gmail.com</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Instagram</div>
+          <div class="contact-detail-value">@fdinnovations</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Locations</div>
+          <div class="contact-detail-value">Lusaka &amp; Kitwe, Zambia</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Response time</div>
+          <div class="contact-detail-value">Within 24 hours</div>
+        </div>
+
+        <div class="contact-social">
+          <a href="https://instagram.com/fdinnovations" class="social-link" target="_blank">Instagram</a>
+          <a href="https://facebook.com/fdinnovations" class="social-link" target="_blank">Facebook</a>
+          <a href="https://linkedin.com/company/fdinnovations" class="social-link" target="_blank">LinkedIn</a>
+          <a href="https://tiktok.com/@fdinnovations" class="social-link" target="_blank">TikTok</a>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <div class="form-title">Start your project</div>
+        <p class="form-subtitle">Fill in the form and Chomba will be in touch within 24 hours to discuss your project and next steps.</p>
+
+        <form id="contactForm" novalidate>
+          <input type="hidden" name="access_key" value="adf05906-a220-4609-a54c-1601807abcc3"/>
+          <input type="hidden" name="subject" value="New Project Enquiry — FD Innovations Website"/>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name <span class="req">*</span></label>
+              <input type="text" name="name" class="form-input" placeholder="Your name" required/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone / WhatsApp <span class="req">*</span></label>
+              <input type="tel" name="phone" class="form-input" placeholder="+260 97 000 0000" required/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email Address <span class="req">*</span></label>
+            <input type="email" name="email" class="form-input" placeholder="you@yourbusiness.com" required/>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Service Required <span class="req">*</span></label>
+            <select name="service" class="form-select" required>
+              <option value="">Select a service...</option>
+              <option>Logo &amp; Brand Identity Design</option>
+              <option>Graphic Design</option>
+              <option>Corporate Merchandise</option>
+              <option>Packaging Design</option>
+              <option>Digital Launchpad — Basic (K350)</option>
+              <option>Digital Launchpad — Standard (K650)</option>
+              <option>Digital Launchpad — Premium (K1,200)</option>
+              <option>Brand &amp; Web Audit — Basic (K800)</option>
+              <option>Brand &amp; Web Audit — Standard (K1,200)</option>
+              <option>Brand &amp; Web Audit — Premium (K1,500)</option>
+              <option>Multiple services — let&rsquo;s discuss</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tell us about your project <span class="req">*</span></label>
+            <textarea name="message" class="form-textarea" placeholder="Describe your business, what you need, and any specific ideas you have in mind..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Budget Range</label>
+            <select name="budget" class="form-select">
+              <option value="">Select...</option>
+              <option>Under K500</option>
+              <option>K500 – K1,500</option>
+              <option>K1,500 – K3,000</option>
+              <option>K3,000 – K5,000</option>
+              <option>K5,000+</option>
+              <option>Pay later — to be discussed</option>
+            </select>
+          </div>
+
+          <button type="submit" class="form-submit" id="formSubmit">Send Enquiry</button>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon">&#10003;</div>
+          <h3>Enquiry Received!</h3>
+          <p>Thank you for reaching out to FD Innovations. Chomba will review your message and be in touch within 24 hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">FD Innovations</div>
+      <div class="footer-tagline">We design. We print. We craft.</div>
+      <div class="footer-promise">"Bringing your vision to life at prices that work for you."</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Logo &amp; Brand Identity</a></li>
+        <li><a href="#services">Graphic Design</a></li>
+        <li><a href="#services">Digital Launchpad</a></li>
+        <li><a href="#services">Brand &amp; Web Audit</a></li>
+        <li><a href="#services">Corporate Merchandise</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Company</div>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Connect</div>
+      <ul class="footer-links">
+        <li><a href="https://instagram.com/fdinnovations" target="_blank">Instagram</a></li>
+        <li><a href="https://facebook.com/fdinnovations" target="_blank">Facebook</a></li>
+        <li><a href="https://linkedin.com/company/fdinnovations" target="_blank">LinkedIn</a></li>
+        <li><a href="https://tiktok.com/@fdinnovations" target="_blank">TikTok</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2025 FD Innovations. All rights reserved.</span>
+    <span>Lusaka &amp; Kitwe, Zambia</span>
+  </div>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,.service-card,.portfolio-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.classList.add('hovering');ring.classList.add('hovering');});
+  el.addEventListener('mouseleave',()=>{cursor.classList.remove('hovering');ring.classList.remove('hovering');});
+});
+
+// ── PROGRESS BAR ──
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  const pct=d.scrollTop/(d.scrollHeight-d.clientHeight)*100;
+  document.getElementById('progress-bar').style.width=pct+'%';
+});
+
+// ── NAV SCROLL ──
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>{
+  navbar.classList.toggle('scrolled',window.scrollY>40);
+});
+
+// ── MOBILE MENU ──
+const hamburger=document.getElementById('hamburger');
+const mobileMenu=document.getElementById('mobileMenu');
+hamburger.addEventListener('click',()=>mobileMenu.classList.toggle('open'));
+function closeMobile(){mobileMenu.classList.remove('open');}
+
+// ── REVEAL ON SCROLL ──
+const reveals=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:0.12});
+reveals.forEach(r=>observer.observe(r));
+
+// ── CONTACT FORM ──
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  const req=this.querySelectorAll('[required]');
+  let valid=true;
+  req.forEach(el=>{
+    if(!el.value.trim()){
+      valid=false;
+      el.style.borderColor='#E24B4A';
+    } else {el.style.borderColor='';}
+  });
+  if(!valid){return;}
+  const btn=document.getElementById('formSubmit');
+  btn.textContent='Sending...';btn.disabled=true;
+  const fd=new FormData(this);
+  fetch('https://api.web3forms.com/submit',{method:'POST',body:fd})
+    .then(r=>r.json())
+    .then(()=>{
+      this.style.display='none';
+      document.getElementById('formSuccess').style.display='block';
+    })
+    .catch(()=>{
+      this.style.display='none';
+      document.getElementById('formSuccess').style.display='block';
+    });
+});
+
+// ── SMOOTH SCROLL OFFSET ──
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    const target=document.querySelector(this.getAttribute('href'));
+    if(target){
+      e.preventDefault();
+      const top=target.getBoundingClientRect().top+window.scrollY-72;
+      window.scrollTo({top,behavior:'smooth'});
+    }
+  });
+});
+</script>
+</body>
+</html>
